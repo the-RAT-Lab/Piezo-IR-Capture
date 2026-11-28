@@ -6,7 +6,7 @@ __pycache__/
 /venv/
 /.venv/
 /.vscode/
-/Piezo-IR.code-workspace
+/Piezo-IR-Capture.code-workspace
 
 # Standalone application builds
 /build/

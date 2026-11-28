@@ -193,8 +193,8 @@ piezo performance and compare it with the mic track at matched playback levels.
 Clone the repository:
 
 ```sh
-git clone https://github.com/the-RAT-Lab/Piezo-IR.git
-cd Piezo-IR
+git clone https://github.com/the-RAT-Lab/Piezo-IR-Capture.git
+cd Piezo-IR-Capture
 ```
 
 Create and activate a Python virtual environment:

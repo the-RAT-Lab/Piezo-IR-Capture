@@ -1,4 +1,4 @@
-# Piezo-IR development guide
+# Piezo-IR-Capture development guide
 
 ## Project layout
 

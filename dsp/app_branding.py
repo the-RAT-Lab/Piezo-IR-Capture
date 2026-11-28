@@ -7,7 +7,7 @@ import webbrowser
 
 
 ASSETS = Path(__file__).resolve().parent.parent / "assets"
-PROJECT = "https://github.com/the-RAT-LAB/Piezo-IR"
+PROJECT = "https://github.com/the-RAT-LAB/Piezo-IR-Capture"
 RATLAB = "https://theratlab.org"
 
 
