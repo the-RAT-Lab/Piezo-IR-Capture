@@ -29,8 +29,16 @@ The requirements files list the direct packages below. Pip installs their transi
 | PyTorch (`torch`) | Optional sandbox | BSD-3-Clause for PyTorch itself, with additional bundled notices. [PyTorch license](https://github.com/pytorch/pytorch/blob/v2.8.0/LICENSE) |
 | TorchAudio (`torchaudio`) | Optional sandbox | BSD-2-Clause. [TorchAudio license](https://github.com/pytorch/audio/blob/v2.8.0/LICENSE) |
 
+PyInstaller is used to build the standalone capture application. Its
+GPL-licensed bootloader includes an exception for distributing bundled
+applications. [PyInstaller license and exception](https://pyinstaller.org/en/stable/license.html)
+
 ## Audio assets
 
 - The sandbox download script fetches the MIT Acoustical Reverberation Scene Statistics Survey by James Traer and Josh H. McDermott. The dataset page provides a download and citation details. The submodule's dataset index lists the license as unspecified. [MIT IR Survey](https://mcdermottlab.mit.edu/Reverb/IR_Survey.html)
 - The optional piano-note input is supplied locally. The repository has no per-file source or license notice for the checked-in `sandbox/assets/note_with_reverb.*` renders or the legacy sandbox WAVs. Confirm their provenance and terms before redistributing them separately.
 
+
+## Application artwork
+
+The app icons are scaled from the supplied `assets/PiezoIRCapture.png`. The About dialog uses a PNG rendering of the supplied RATLab logo, `assets/rat.svg`. [The RATLab](https://theratlab.org)

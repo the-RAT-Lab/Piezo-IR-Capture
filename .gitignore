@@ -8,6 +8,10 @@ __pycache__/
 /.vscode/
 /Piezo-IR.code-workspace
 
+# Standalone application builds
+/build/
+/dist/
+
 # Local research assets
 /dsp/failed_irs/
 /sandbox/assets/pianoNotes/

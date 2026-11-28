@@ -11,6 +11,7 @@ import numpy as np
 from scipy.io import wavfile
 import sounddevice as sd
 
+from .app_branding import add_title
 from .lib.natural_ir import Analysis, IR_LENGTHS, IR_NAMES, METHODS, STYLES, analyze
 from .lib.natural_session import check_holdouts, export_measurement, import_take, record_playing, render, validate
 
@@ -49,7 +50,7 @@ class NaturalApp:
         frame.grid(sticky="nsew")
         frame.columnconfigure(0, weight=1)
         frame.rowconfigure(1, weight=1)
-        ttk.Label(frame, text="Piezo IR Capture", font=("TkDefaultFont", 20, "bold")).grid(sticky="w", pady=(0, 10))
+        add_title(frame, 20).grid(sticky="w", pady=(0, 10))
         tabs = ttk.Notebook(frame)
         tabs.grid(sticky="nsew")
         takes = ttk.Frame(tabs, padding=12)

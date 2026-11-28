@@ -4,6 +4,54 @@ Piezo IR Capture was created by [Vi](https://github.com/WheatleyTheCore) and [Ni
 
 This repository is the tool used to generate acoustic IRs the open-source [Puke Amp](https://github.com/ElectricGuitarInnovationLab/Puke-Amp) amp, cabinet, and pedal VST/AU plugin. Visit the [Puke Studio website](https://puke.studio) for more information, or send pull requests here to [contribute](CONTRIBUTING.md).
 
+## Build a standalone application
+
+Build on the target operating system with Python 3.13 and Tkinter. Use a
+Python installer for the architecture you want to support. PyInstaller
+bundles the Python runtime and capture dependencies. The optional MFCC/DTW
+metric requires an additional dependency and is omitted from these builds.
+[PyInstaller documentation](https://pyinstaller.org/en/stable/)
+
+### macOS
+
+From the repository root in Terminal, run:
+
+```sh
+python3.13 -m venv .venv
+.venv/bin/python -m pip install -r dsp/requirements-capture.txt 'pyinstaller>=6.16,<7'
+.venv/bin/python -m PyInstaller packaging/PiezoIRCapture.spec
+```
+
+Open `dist/Piezo IR Capture.app` in Finder for natural-playing capture.
+Allow microphone access when prompted. To open the mechanical sweep workflow,
+run this from the repository root:
+
+```sh
+open "dist/Piezo IR Capture.app" --args --sweep
+```
+
+Quit an open copy before switching workflows. For public distribution, sign
+with a Developer ID certificate and notarize the app.
+[Apple notarization guide](https://developer.apple.com/documentation/security/notarizing-macos-software-before-distribution)
+
+### Windows
+
+From the repository root in PowerShell, run:
+
+```powershell
+py -3.13 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r dsp/requirements-capture.txt 'pyinstaller>=6.16,<7'
+.\.venv\Scripts\python.exe -m PyInstaller packaging/PiezoIRCapture.spec
+```
+
+Open `Piezo IR Capture.exe` inside `dist\Piezo IR Capture` for natural-playing
+capture. Keep the entire folder together when moving or sharing the build.
+To open mechanical sweep capture, run:
+
+```powershell
+& ".\dist\Piezo IR Capture\Piezo IR Capture.exe" --sweep
+```
+
 ## Capture an IR from natural guitar playing
 
 From the repository root, activate your Python virtual environment and run:

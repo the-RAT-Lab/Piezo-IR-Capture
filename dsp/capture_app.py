@@ -9,6 +9,7 @@ from tkinter import filedialog, messagebox, ttk
 from scipy.io import wavfile
 import sounddevice as sd
 
+from .app_branding import add_title
 from .lib.live_capture import CaptureSettings, SWEEPS, record_transfer
 
 
@@ -32,7 +33,7 @@ class CaptureApp:
         panel = ttk.Frame(root, padding=22)
         panel.grid(sticky="nsew")
         panel.columnconfigure(0, weight=1)
-        ttk.Label(panel, text="Piezo IR Capture", font=("TkDefaultFont", 22, "bold")).grid(sticky="w")
+        add_title(panel, 22).grid(sticky="w")
         ttk.Label(panel, text="Record one piezo input and one mic input while the exciter plays a sweep.",
                   wraplength=560).grid(sticky="w", pady=(4, 16))
 
