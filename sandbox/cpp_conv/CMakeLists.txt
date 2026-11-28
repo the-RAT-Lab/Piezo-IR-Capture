@@ -12,21 +12,22 @@ file (COPY src/ir.wav DESTINATION ${CMAKE_CURRENT_BINARY_DIR})
 # ---------------------------------------------------------
 add_library(AudioFile INTERFACE)
 target_include_directories(AudioFile INTERFACE
-    ${CMAKE_SOURCE_DIR}/external_libs/AudioFile
+    ${CMAKE_CURRENT_SOURCE_DIR}/include
 )
 
 # ---------------------------------------------------------
 # Static library: FFTConvolver
 # ---------------------------------------------------------
+set(FFTCONVOLVER_DIR "${CMAKE_CURRENT_SOURCE_DIR}/FFTConvolver")
 add_library(FFTConvolver
-    external_libs/FFTConvolver/FFTConvolver.cpp
-    external_libs/FFTConvolver/AudioFFT.cpp
-    external_libs/FFTConvolver/TwoStageFFTConvolver.cpp
-    external_libs/FFTConvolver/Utilities.cpp
+    "${FFTCONVOLVER_DIR}/FFTConvolver.cpp"
+    "${FFTCONVOLVER_DIR}/AudioFFT.cpp"
+    "${FFTCONVOLVER_DIR}/TwoStageFFTConvolver.cpp"
+    "${FFTCONVOLVER_DIR}/Utilities.cpp"
 )
 
 target_include_directories(FFTConvolver PUBLIC
-    ${CMAKE_SOURCE_DIR}/external_libs/FFTConvolver
+    "${FFTCONVOLVER_DIR}"
 )
 
 # Optional: enable SSE optimizations

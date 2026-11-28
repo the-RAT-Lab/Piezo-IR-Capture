@@ -1,0 +1,6 @@
+[submodule "sandbox/assets/room-impulse-responses"]
+	path = sandbox/assets/room-impulse-responses
+	url = https://github.com/RoyJames/room-impulse-responses.git
+[submodule "sandbox/cpp_conv/FFTConvolver"]
+	path = sandbox/cpp_conv/FFTConvolver
+	url = https://github.com/HiFi-LoFi/FFTConvolver.git

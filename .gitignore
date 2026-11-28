@@ -1,2 +1,25 @@
+.DS_Store
+
+# Local Python and editor files
 .ipynb_checkpoints/
 __pycache__/
+/venv/
+/.venv/
+/.vscode/
+/Piezo-IR.code-workspace
+
+# Local research assets
+/dsp/failed_irs/
+/sandbox/assets/pianoNotes/
+
+# Sandbox builds
+/sandbox/c_conv/build/
+/sandbox/c_conv/*.o
+/sandbox/c_conv/main
+/sandbox/cpp_conv/build/
+/sandbox/cpp_conv/CMakeCache.txt
+/sandbox/cpp_conv/CMakeFiles/
+/sandbox/cpp_conv/Makefile
+/sandbox/cpp_conv/cmake_install.cmake
+/sandbox/cpp_conv/convolutionHell
+/sandbox/cpp_conv/libFFTConvolver.a

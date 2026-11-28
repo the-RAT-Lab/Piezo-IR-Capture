@@ -1,5 +1,6 @@
 #include <AudioFile.h>
 #include <FFTConvolver.h>
+#include <vector>
 
 int main()
 {
@@ -25,8 +26,9 @@ int main()
     printf("note data type size: %ld", sizeof(src_wav.samples[0][0]));
 
     fftconvolver::FFTConvolver convolver;
-    // need to convert to samples
-    convolver.init(512, &ir_wav.samples[0][0], ir_wav.getNumSamplesPerChannel());
+    const auto& ir_channel = ir_wav.samples[0];
+    const std::vector<fftconvolver::Sample> ir_samples(ir_channel.begin(), ir_channel.end());
+    convolver.init(512, ir_samples.data(), ir_samples.size());
 
 
     // for (int i = 0; i < a.getNumSamplesPerChannel(); i++)
