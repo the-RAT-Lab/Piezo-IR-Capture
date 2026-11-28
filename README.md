@@ -1,6 +1,6 @@
 # Piezo IR Capture
 
-Piezo IR Capture was created by [Vi](https://github.com/WheatleyTheCore) and [Nico](https://github.com/Nikoolaid) in the [the RATLab](https://theratlab.org), and adapted by [V.J. Manzo](https://vjmanzo.com). It is maintained, further developed, and expanded by [the RATLab](https://theratlab.org). 
+Piezo IR Capture was created by [Violet Colwell](https://github.com/WheatleyTheCore) and [Nico](https://github.com/Nikoolaid) in the [the RATLab](https://theratlab.org), and adapted by [V.J. Manzo](https://vjmanzo.com). It is maintained, further developed, and expanded by [the RATLab](https://theratlab.org). 
 
 This repository is the tool used to generate acoustic IRs the open-source [Puke Amp](https://github.com/ElectricGuitarInnovationLab/Puke-Amp) amp, cabinet, and pedal VST/AU plugin. Visit the [Puke Studio website](https://puke.studio) for more information, or send pull requests here to [contribute](CONTRIBUTING.md).
 

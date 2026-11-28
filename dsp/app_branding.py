@@ -53,7 +53,7 @@ def add_title(parent, size):
         credits = ttk.Frame(panel)
         credits.pack()
         for text, url in (
-            ("created by ", None), ("Vi", "https://github.com/WheatleyTheCore"),
+            ("created by ", None), ("Violet Colwell", "https://github.com/WheatleyTheCore"),
             (" and ", None), ("Nico", "https://github.com/Nikoolaid"),
             (" in the ", None), ("the RATLab", RATLAB), (", and adapted by ", None),
             ("V.J. Manzo", "https://vjmanzo.com"),
