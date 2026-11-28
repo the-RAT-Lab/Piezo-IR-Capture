@@ -1,4 +1,8 @@
-# NVM MQP
+# Piezo IR Capture
+
+Piezo IR Capture was created by [Vi](https://github.com/WheatleyTheCore) and [Nico](https://github.com/Nikoolaid) in the [the RATLab](https://theratlab.org), and adapted by [V.J. Manzo](https://vjmanzo.com). It is maintained, further developed, and expanded by [the RATLab](https://theratlab.org). 
+
+This repository is the tool used to generate acoustic IRs the open-source [Puke Amp](https://github.com/ElectricGuitarInnovationLab/Puke-Amp) amp, cabinet, and pedal VST/AU plugin. Visit the [Puke Studio website](https://puke.studio) for more information, or send pull requests here to [contribute](CONTRIBUTING.md).
 
 ## Capture an IR from natural guitar playing
 
@@ -167,3 +171,7 @@ git submodule update --init sandbox/cpp_conv/FFTConvolver
 cmake -S sandbox/cpp_conv -B sandbox/cpp_conv/build
 cmake --build sandbox/cpp_conv/build
 ```
+
+## Third-party notices
+
+See [THIRD_PARTY.md](THIRD_PARTY.md) for dependency licenses and asset attribution.
