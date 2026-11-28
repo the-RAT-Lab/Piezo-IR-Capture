@@ -11,6 +11,7 @@ __pycache__/
 # Standalone application builds
 /build/
 /dist/
+/packaging/mac/signing.env
 
 # Local research assets
 /dsp/failed_irs/

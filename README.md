@@ -30,9 +30,38 @@ run this from the repository root:
 open "dist/Piezo IR Capture.app" --args --sweep
 ```
 
-Quit an open copy before switching workflows. For public distribution, sign
-with a Developer ID certificate and notarize the app.
-[Apple notarization guide](https://developer.apple.com/documentation/security/notarizing-macos-software-before-distribution)
+Quit an open copy before switching workflows.
+
+#### Sign and notarize on your Mac
+
+After installing the build dependencies above, install your **Developer ID
+Application** certificate and its private key in Keychain. Copy the example
+configuration and set `IDENTITY` to the full name reported by
+`security find-identity -v -p codesigning`.
+
+```sh
+cp packaging/mac/signing.env.example packaging/mac/signing.env
+```
+
+For a Developer ID-signed local build, run:
+
+```sh
+packaging/mac/build-and-sign.sh
+```
+
+For a notarized build, [create a local notary profile](packaging/mac/setup_notary_profile.md)
+and set `NOTARY_PROFILE` in `packaging/mac/signing.env` to that profile's name.
+Then run:
+
+```sh
+packaging/mac/build-and-sign.sh --notarize
+```
+
+The script prints the new `dist/macos-release-*` directory containing the
+signed app and ZIP. With `--notarize`, it submits a ZIP to Apple, staples
+and validates the ticket on the app, and creates the release ZIP from the
+stapled app. The local configuration file is ignored by Git. Apple credentials
+stay in Keychain. [Apple notarization guide](https://developer.apple.com/documentation/security/notarizing-macos-software-before-distribution)
 
 ### Windows
 

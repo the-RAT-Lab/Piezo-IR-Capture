@@ -33,6 +33,11 @@ PyInstaller is used to build the standalone capture application. Its
 GPL-licensed bootloader includes an exception for distributing bundled
 applications. [PyInstaller license and exception](https://pyinstaller.org/en/stable/license.html)
 
+The macOS signing and notarization resources in `packaging/mac/` were
+adapted from Puke Studio and contributors' packaging workflow (AGPLv3).
+[Upstream packaging](https://github.com/the-RAT-Lab/Puke/tree/fe7727ab/packaging/mac) ·
+[Upstream license](https://github.com/the-RAT-Lab/Puke/blob/fe7727ab/LICENSE)
+
 ## Audio assets
 
 - The sandbox download script fetches the MIT Acoustical Reverberation Scene Statistics Survey by James Traer and Josh H. McDermott. The dataset page provides a download and citation details. The submodule's dataset index lists the license as unspecified. [MIT IR Survey](https://mcdermottlab.mit.edu/Reverb/IR_Survey.html)

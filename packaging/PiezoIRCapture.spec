@@ -1,3 +1,4 @@
+import os
 import sys
 from pathlib import Path
 
@@ -6,6 +7,7 @@ assets = root / "assets"
 iconset = assets / "PiezoIRCapture.iconset"
 name = "Piezo IR Capture"
 macos = sys.platform == "darwin"
+signing_identity = (os.environ.get("PIEZO_CODESIGN_IDENTITY") or None) if macos else None
 
 a = Analysis(
     [str(root / "packaging" / "launch_capture.py")],
@@ -25,6 +27,7 @@ exe = EXE(
     name=name,
     console=False,
     icon=None if macos else str(iconset / "icon_256x256.png"),
+    codesign_identity=signing_identity,
     upx=False,
 )
 dist = COLLECT(exe, a.binaries, a.datas, name=name, upx=False)
