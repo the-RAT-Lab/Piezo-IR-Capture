@@ -4,18 +4,20 @@ import argparse
 from queue import Empty, Queue
 from threading import Event, Thread
 import tkinter as tk
-from tkinter import filedialog, messagebox, ttk
+from tkinter import messagebox, ttk
 
 from scipy.io import wavfile
 import sounddevice as sd
 
 from .app_branding import add_title
+from .app_dialogs import FileDialogs
 from .lib.live_capture import CaptureSettings, SWEEPS, record_transfer
 
 
 class CaptureApp:
     def __init__(self, root):
         self.root = root
+        self.dialogs = FileDialogs()
         root.title("Piezo IR Capture")
         root.protocol("WM_DELETE_WINDOW", self.close)
         root.columnconfigure(0, weight=1)
@@ -208,7 +210,7 @@ class CaptureApp:
 
     def save(self, raw):
         result = self.capture
-        path = filedialog.asksaveasfilename(
+        path = self.dialogs.save_wav(
             parent=self.root, defaultextension=".wav", filetypes=[("WAV audio", "*.wav")],
             initialfile="piezo-mic-take.wav" if raw else "guitar-ir.wav",
         )

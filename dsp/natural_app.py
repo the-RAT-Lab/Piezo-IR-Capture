@@ -5,13 +5,14 @@ from pathlib import Path
 from queue import Empty, SimpleQueue
 from threading import Event, Thread
 import tkinter as tk
-from tkinter import filedialog, messagebox, ttk
+from tkinter import messagebox, ttk
 
 import numpy as np
 from scipy.io import wavfile
 import sounddevice as sd
 
 from .app_branding import add_title
+from .app_dialogs import FileDialogs
 from .lib.natural_ir import Analysis, IR_LENGTHS, IR_NAMES, METHODS, STYLES, analyze
 from .lib.natural_session import check_holdouts, export_measurement, import_take, record_playing, render, validate
 
@@ -25,6 +26,7 @@ WAV = [("WAV audio", "*.wav")]
 class NaturalApp:
     def __init__(self, root):
         self.root = root
+        self.dialogs = FileDialogs()
         root.title("Piezo IR · Natural Playing")
         root.protocol("WM_DELETE_WINDOW", self.close)
         root.columnconfigure(0, weight=1)
@@ -259,13 +261,15 @@ class NaturalApp:
 
     def load(self, stereo):
         role = self.selection.get()
-        pickup = filedialog.askopenfilename(parent=self.root, title="Stereo WAV (left pickup, right mic)" if stereo else "Pickup WAV",
-                                           filetypes=WAV)
+        pickup = self.dialogs.open_wav(
+            parent=self.root, title="Stereo WAV (left pickup, right mic)" if stereo else "Pickup WAV",
+            filetypes=WAV,
+        )
         if not pickup:
             return
         paths = (pickup,)
         if not stereo:
-            mic = filedialog.askopenfilename(parent=self.root, title="Microphone WAV", filetypes=WAV)
+            mic = self.dialogs.open_wav(parent=self.root, title="Microphone WAV", filetypes=WAV)
             if not mic:
                 return
             paths += (mic,)
@@ -297,8 +301,8 @@ class NaturalApp:
     def save_take(self):
         role = self.selection.get()
         take = self.takes[role]
-        path = filedialog.asksaveasfilename(parent=self.root, filetypes=WAV, defaultextension=".wav",
-                                           initialfile=f"{role.replace(' ', '_')}_take.wav")
+        path = self.dialogs.save_wav(parent=self.root, filetypes=WAV, defaultextension=".wav",
+                                     initialfile=f"{role.replace(' ', '_')}_take.wav")
         if path:
             self.work("Saving take…", lambda: wavfile.write(path, take.rate, take.audio),
                       lambda _: self.status.set(f"Saved {path}"))
@@ -363,7 +367,7 @@ class NaturalApp:
                 row.method, row.ir, row.style, f"{row.prediction_error_db:.2f}", f"{row.spectral_error_db:.2f}", mfcc))
 
     def export(self):
-        folder = filedialog.askdirectory(parent=self.root, title="Choose a parent folder for the session")
+        folder = self.dialogs.export_folder(parent=self.root, title="Choose a parent folder for the session")
         if folder:
             metadata = {key: var.get() for key, var in self.metadata.items()}
             self.work("Exporting recordings, IRs and analysis data…",
@@ -406,8 +410,8 @@ class NaturalApp:
                 messagebox.showerror("Playback unavailable", str(error), parent=window)
 
         def save_render():
-            path = filedialog.asksaveasfilename(parent=window, filetypes=WAV, defaultextension=".wav",
-                                               initialfile=f"{row.ir}_{row.style.replace(' ', '_')}_processed.wav")
+            path = self.dialogs.save_wav(parent=window, filetypes=WAV, defaultextension=".wav",
+                                         initialfile=f"{row.ir}_{row.style.replace(' ', '_')}_processed.wav")
             if path:
                 try:
                     wavfile.write(path, take.rate, processed.astype(np.float32, copy=False))
