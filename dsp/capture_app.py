@@ -11,6 +11,7 @@ import sounddevice as sd
 
 from .app_branding import add_title
 from .app_dialogs import FileDialogs
+from .version import __version__
 from .lib.live_capture import CaptureSettings, SWEEPS, record_transfer
 
 
@@ -225,6 +226,7 @@ class CaptureApp:
 
 def main():
     parser = argparse.ArgumentParser(description="Capture a guitar pickup-to-microphone impulse response.")
+    parser.add_argument("--version", action="version", version=f"Piezo IR Capture {__version__}")
     parser.add_argument("--sweep", action="store_true", help="open the mechanical-exciter capture workflow")
     args = parser.parse_args()
     root = tk.Tk()

@@ -12,13 +12,29 @@ bundles the Python runtime and capture dependencies. The optional MFCC/DTW
 metric requires an additional dependency and is omitted from these builds.
 [PyInstaller documentation](https://pyinstaller.org/en/stable/)
 
+### Version and GitHub Actions builds
+
+The application version lives in [dsp/version.py](dsp/version.py). Both
+capture modes show it in **About Piezo IR Capture**. From a source checkout,
+run `python -m dsp.capture_app --version` to print it.
+
+Run **Build Piezo IR Capture** from the repository's **Actions** tab to
+download versioned ZIP artifacts for Apple silicon Macs, Intel Macs, and
+64-bit Windows. A manual run only uploads artifacts. To prepare a release,
+update and commit the version, then push a matching tag such as `v0.2.0`.
+After all three builds pass, the workflow creates a draft GitHub release
+with the ZIPs and SHA-256 checksums.
+
+GitHub Actions builds use ad-hoc signing on macOS and are unsigned on Windows.
+For a Developer ID-signed and notarized Mac build, use the local steps below.
+
 ### macOS
 
 From the repository root in Terminal, run:
 
 ```sh
 python3.13 -m venv .venv
-.venv/bin/python -m pip install -r dsp/requirements-capture.txt 'pyinstaller>=6.16,<7'
+.venv/bin/python -m pip install -r packaging/requirements-build.txt
 .venv/bin/python -m PyInstaller packaging/PiezoIRCapture.spec
 ```
 
@@ -69,7 +85,7 @@ From the repository root in PowerShell, run:
 
 ```powershell
 py -3.13 -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r dsp/requirements-capture.txt 'pyinstaller>=6.16,<7'
+.\.venv\Scripts\python.exe -m pip install -r packaging/requirements-build.txt
 .\.venv\Scripts\python.exe -m PyInstaller packaging/PiezoIRCapture.spec
 ```
 

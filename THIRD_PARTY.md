@@ -29,7 +29,8 @@ The requirements files list the direct packages below. Pip installs their transi
 | PyTorch (`torch`) | Optional sandbox | BSD-3-Clause for PyTorch itself, with additional bundled notices. [PyTorch license](https://github.com/pytorch/pytorch/blob/v2.8.0/LICENSE) |
 | TorchAudio (`torchaudio`) | Optional sandbox | BSD-2-Clause. [TorchAudio license](https://github.com/pytorch/audio/blob/v2.8.0/LICENSE) |
 
-PyInstaller is used to build the standalone capture application. Its
+PyInstaller is used to build the standalone capture application and is listed
+in `packaging/requirements-build.txt`. Its
 GPL-licensed bootloader includes an exception for distributing bundled
 applications. [PyInstaller license and exception](https://pyinstaller.org/en/stable/license.html)
 

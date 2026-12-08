@@ -5,6 +5,8 @@ import tkinter as tk
 from tkinter import font, ttk
 import webbrowser
 
+from .version import __version__
+
 
 ASSETS = Path(__file__).resolve().parent.parent / "assets"
 PROJECT = "https://github.com/the-RAT-LAB/Piezo-IR-Capture"
@@ -50,6 +52,7 @@ def add_title(parent, size):
         body = font.nametofont("TkDefaultFont")
         title_font = (body.actual("family"), body.actual("size") + 4, "bold")
         link(ttk.Label(panel, text="Piezo IR Capture", font=title_font), PROJECT).pack(pady=8)
+        ttk.Label(panel, text=f"Version {__version__}").pack(pady=(0, 8))
         credits = ttk.Frame(panel)
         credits.pack()
         for text, url in (
